@@ -1,3 +1,28 @@
+// Strip UTM tracking parameters (such as ?utm_source=chatgpt.com) from the address bar
+(function cleanTrackingParams() {
+    if (!window.location.search || !window.history || !window.history.replaceState) return;
+    try {
+        const url = new URL(window.location.href);
+        const trackingParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        let modified = false;
+
+        trackingParams.forEach(param => {
+            if (url.searchParams.has(param)) {
+                url.searchParams.delete(param);
+                modified = true;
+            }
+        });
+
+        if (modified) {
+            const remainingQuery = url.searchParams.toString();
+            const cleanUrl = url.pathname + (remainingQuery ? `?${remainingQuery}` : '') + url.hash;
+            window.history.replaceState(null, '', cleanUrl);
+        }
+    } catch (_) {
+        // Ignore URL/history errors in restricted contexts
+    }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');
