@@ -460,12 +460,60 @@ ul {
     margin: 0.5rem auto 0;
 }
 
+.about-content > p {
+    max-width: 850px;
+    margin: 0 auto 1.25rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
 .stats {
     display: flex;
     justify-content: center;
-    gap: 4rem;
-    margin-bottom: 4rem;
+    gap: 3.5rem;
+    margin: 2.5rem 0 3.5rem;
     flex-wrap: wrap;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.highlight-card {
+    background: white;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #f1f5f9;
+    transition: var(--transition);
+}
+
+.highlight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.highlight-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.highlight-card h3 i {
+    color: var(--primary);
+}
+
+.highlight-card p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin: 0;
 }
 
 .stat-item {
@@ -507,10 +555,12 @@ ul {
 }
 
 .company-logo {
-    height: 30px;
+    height: 36px;
     width: auto;
     object-fit: contain;
     margin-left: 1rem;
+    border-radius: 6px;
+    flex-shrink: 0;
 }
 
 .timeline {
@@ -726,6 +776,20 @@ ul {
 }
 
 
+.contact-info {
+    margin-bottom: 2rem;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+.contact-info a {
+    transition: var(--transition);
+}
+
+.contact-info a:hover {
+    color: #60a5fa;
+}
+
 .copyright {
     border-top: 1px solid #334155;
     padding-top: 2rem;
@@ -796,6 +860,11 @@ ul {
         left: 15px;
     }
 
+    .highlights-grid,
+    .credentials-grid {
+        grid-template-columns: 1fr;
+    }
+
     .awards-grid {
         gap: 0.5rem;
         padding: 0.5rem;
@@ -807,7 +876,55 @@ ul {
     }
 }
 
-/* Awards Section */
+/* Credentials & Awards Section */
+.credentials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.credential-card {
+    background: white;
+    padding: 1.75rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #f1f5f9;
+    transition: var(--transition);
+}
+
+.credential-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.credential-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.credential-card h3 i {
+    color: var(--primary);
+}
+
+.credential-list {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+}
+
+.credential-list li {
+    margin-bottom: 0.55rem;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+.credential-list li:last-child {
+    margin-bottom: 0;
+}
+
 .awards-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
